@@ -1,0 +1,37 @@
+#Proyecto de ecuaciones diferenciales 1 Departamental. Metodo de Euler
+
+import numpy as np #Importamos una libreria para poder realizar calculos matematicos 
+import matplotlib.pyplot as plt # Importamos una libereria para la graficacion de tablas 
+
+#Definimos la funcion de la ecuacion diferencial 
+def f(x, y):
+    Derivada = -2*x+y*x #Esta es la funcion que define a la ecuacion diferencial. Establecida como derivada
+    return (Derivada)
+
+#Valores iniciales del problema
+x0 = 1 #Primer valor de x
+y0 = -3 #Primer valor de y
+xf  = 2 #Ultimo valor de x
+h = 0.1 #Tamanio del paso que habra entre una x a otra x
+
+n = (xf - x0)/h #El numero de iteraciones que habra en la aproximacion de pasos\
+x = np.linspace(x0, xf, int(n+1)) #Creamos un arreglo de x que contendra los valores de x desde x0 hasta xf, de forma que la distancia entre estos sera la misma
+
+yf = [] #Establecemos un arreglo para y final, de forma en que esta este vacia para ocupar menos espacio al inicio 
+yf.append(y0) #Agregamos el primer valor al arreglo de y final, pero primero agregamos el valor inicial y0
+
+fi = [] #Establecemos un arreglo para las funciones, de forma que este vacia para ocupar menos espacio al inicio
+fi.append(f(x0, y0)) #Agregamos los valores de la derivada que definimos en un inicio
+
+#Establecemos un ciclo para determinar la derivada de cada uno de los puntos establecidos, ademas de los valores de y final
+for i in range (int(n)):
+    fi.append(f(x[i],yf[i]))
+    yf.append(y0 + fi[i]*h)     #Establecemos la formula de euler para que la y final se vaya llenando
+    y0 = yf[i+1]                #Establecemos que la y inicial se vaya realizando
+
+#Graficacion
+plt.plot(x, yf, 'r') #Se realiza la grafica
+print(x, yf) #Se muestra la tabla de los valores
+plt.show() #Se muestra la grafica
+
+
