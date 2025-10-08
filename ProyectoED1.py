@@ -31,7 +31,16 @@ for i in range (int(n)):
 
 #Graficacion
 plt.plot(x, yf, 'r') #Se realiza la grafica
-print(x, yf) #Se muestra la tabla de los valores
 plt.show() #Se muestra la grafica
+
+#Tabla de valores
+print("---Tabla de valores---") #Encabezado de la tabla
+print("| {:^7} | {:^15} |".format("x","y (Estimada)"))
+print("-"*29)
+
+for i in range(len(x)):
+    print("| {:^7.1f} | {:^15.4f} |".format(x[i],yf[i]))
+    
+
 
 
