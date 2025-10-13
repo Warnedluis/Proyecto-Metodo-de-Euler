@@ -3,10 +3,28 @@
 import numpy as np #Importamos una libreria para poder realizar calculos matematicos 
 import matplotlib.pyplot as plt # Importamos una libereria para la graficacion de tablas 
 
-#Definimos la funcion de la ecuacion diferencial 
-def f(x, y):
-    Derivada = -2*x+y*x #Esta es la funcion que define a la ecuacion diferencial. Establecida como derivada
-    return (Derivada)
+#Definimos la funcion de la ecuacion diferencial, la predimos mediante la terminal
+print("Introduce la eucacion diferencial")
+print("Puedes usar 'x', 'y' o agregar una funcion de la libreria de numpy")
+
+funcion = input()
+
+#Funcion que evalua la entrada del usuario de manera correcta
+def f(x,y):
+    try:
+        entorno_seguro = {
+            'x' : x,
+            'y' : y,
+            'np' : np
+        }
+
+        return eval(funcion, {}, entorno_seguro)
+    except (SyntaxError, NameError, TypeError) as e:
+
+        print(" Error en al formula introducida")
+        print("Intente de nuevo")
+
+        exit()
 
 #Valores iniciales del problema
 x0 = 1 #Primer valor de x
